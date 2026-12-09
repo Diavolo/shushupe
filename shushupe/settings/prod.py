@@ -37,7 +37,10 @@ sentry_sdk.init(
     # We recommend adjusting this value in production,
     traces_sample_rate=1.0,
 
-    # If you wish to associate users to errors (assuming you are using
-    # django.contrib.auth) you may enable sending PII data.
-    send_default_pii=True
+    # Associate authenticated users with errors (django.contrib.auth).
+    # sentry-sdk 3 removed send_default_pii; user info is collected via
+    # data_collection and defaults to True.
+    data_collection={
+        "user_info": True,
+    },
 )
